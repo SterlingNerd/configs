@@ -45,4 +45,15 @@ export PI_CODING_AGENT_DIR="$HOME/.config/pi/agent"
 export NVM_DIR="/usr/share/nvm"
 [ -s /usr/share/nvm/init-nvm.sh ] && . /usr/share/nvm/init-nvm.sh
 
+# Color output
+eval "$(dircolors -b 2>/dev/null)"
+alias ls='ls --color=auto'
+alias ll='ls -l --color=auto'
+alias la='ls -la --color=auto'
+alias grep='grep --color=auto'
+alias egrep='egrep --color=auto'
+alias fgrep='fgrep --color=auto'
+alias diff='diff --color=auto'
+alias ip='ip --color=auto'
+
 
