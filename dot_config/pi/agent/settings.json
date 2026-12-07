@@ -1,8 +1,7 @@
 {
-  "lastChangelogVersion": "0.87.1",
+  "lastChangelogVersion": "1.7.0",
   "theme": "dark",
-  "defaultProvider": "local",
-  "defaultModel": "qwen3.6-35b-a3b",
+  "defaultProvider": "strata",
   "defaultThinkingLevel": "high",
   "retry": {
     "enabled": true,
@@ -13,14 +12,13 @@
     }
   },
   "packages": [
-    "npm:pi-loop-police",
     "npm:pi-openrouter-realtime",
-    "npm:pi-llama-cpp",
     "npm:@dietrichgebert/ponytail",
     "npm:@deevus/pi-wayfinder",
     "npm:pi-smart-web-search",
-    "npm:pi-image-tools",
-    "npm:pi-smart-fetch"
+    "npm:pi-smart-fetch",
+    "npm:pi-strata",
+    "npm:pi-image-view"
   ],
   "hideThinkingBlock": false,
   "llamaSettings": {
@@ -29,7 +27,20 @@
         "url": "http://10.0.42.2:11434",
         "id": "local",
         "name": "Local (Blazar)"
+      },
+      {
+        "url": "http://starlab:11434",
+        "id": "starlab",
+        "name": "StarLab"
       }
     ]
-  }
+  },
+  "extensionChangelogVersions": {
+    "{\"source\":\"npm:pi-image-tools\",\"scope\":\"user\"}": "1.4.0",
+    "{\"source\":\"npm:pi-jev\",\"scope\":\"user\"}": "0.8.0",
+    "{\"source\":\"npm:pi-image-view\",\"scope\":\"user\"}": "0.5.0"
+  },
+  "enabledModels": [
+    "strata/swift-iq3_xxs"
+  ]
 }
