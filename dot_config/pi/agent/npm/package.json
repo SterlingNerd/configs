@@ -1,0 +1,17 @@
+{
+  "name": "pi-extensions",
+  "private": true,
+  "dependencies": {
+    "@deevus/pi-wayfinder": "^0.3.2",
+    "@dietrichgebert/ponytail": "^5.3.3",
+    "pi-image-tools": "^1.4.0",
+    "pi-image-view": "^0.5.0",
+    "pi-llama-cpp": "^0.12.0",
+    "pi-loop-police": "^1.14.1",
+    "pi-openrouter-realtime": "^0.3.7",
+    "pi-smart-fetch": "^0.3.23",
+    "pi-smart-web-search": "^0.4.0",
+    "pi-strata": "^0.3.0",
+    "pi-subagents": "^0.90.0"
+  }
+}
