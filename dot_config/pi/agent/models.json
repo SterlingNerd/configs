@@ -1,0 +1,5 @@
+{
+  "providers": {
+  },
+  "defaultModel": "qwen3.8-flash-next-iq3_xxs"
+}

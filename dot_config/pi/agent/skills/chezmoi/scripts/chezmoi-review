@@ -1,0 +1,108 @@
+#!/usr/bin/env bash
+# chezmoi-review — single actionable list of all drift across three layers
+set -euo pipefail
+
+CHEZMOI_DIR="${CHEZMOI_SOURCE_DIR:-$HOME/.local/share/chezmoi}"
+cd "$CHEZMOI_DIR"
+
+NEEDS_ACTION=0
+
+echo "=== chezmoi drift report ==="
+echo ""
+
+# 1. chezmoi-managed files with drifted state
+echo "--- chezmoi-managed files: live ≠ source ---"
+STATUS=$(chezmoi status 2>&1) || true
+if [[ -n "$STATUS" ]]; then
+    echo "$STATUS"
+    NEEDS_ACTION=1
+else
+    echo "(clean)"
+fi
+
+# 2. chezmoi source changes not yet committed
+echo ""
+echo "--- chezmoi source: not committed ---"
+GIT_STATUS=$(git status --short 2>&1) || true
+if [[ -n "$GIT_STATUS" ]]; then
+    echo "$GIT_STATUS"
+    NEEDS_ACTION=1
+else
+    echo "(clean)"
+fi
+
+# 3. Files on disk newer than HEAD (not in chezmoi)
+echo ""
+echo "--- files on disk newer than HEAD (untracked) ---"
+HEAD_REF=".git/refs/heads/main"
+[[ ! -f "$HEAD_REF" ]] && HEAD_REF=".git/refs/heads/master"
+if [[ -f "$HEAD_REF" ]]; then
+    NEWER=$(find ~ -maxdepth 1 \( -name '.*' -o -name '.config' -o -name '.local' -o -name '.cache' \) -newer "$HEAD_REF" -type f 2>/dev/null | grep -v -E 'node_modules|\.git/|\.cache/|\.config/(discord|slack|zoom|teams|code)/|\.local/share/shell' | grep -v -E '\.(log|jsonl|json|tmp|swp)$' | grep -v -E 'Cookies|LEV|GPUCache|Dawn|TransportSecurity|Network.*State|session\.json' || true)
+    if [[ -n "$NEWER" ]]; then
+        echo "$NEWER"
+        NEEDS_ACTION=1
+    else
+        echo "(clean)"
+    fi
+else
+    echo "(no HEAD ref found)"
+fi
+
+# 4. Unmanaged files
+echo ""
+echo "--- unmanaged files (on disk, not tracked) ---"
+UNMANAGED=$(chezmoi unmanaged 2>/dev/null | grep -v -E 'node_modules|\.git/|\.cache/|\.local/share/shell|\.config/(discord|slack|zoom|teams|code)/' | head -30 || true)
+if [[ -n "$UNMANAGED" ]]; then
+    echo "$UNMANAGED"
+    echo "... (see full list with: chezmoi unmanaged)"
+    NEEDS_ACTION=1
+else
+    echo "(clean)"
+fi
+
+# 5. Missing targets
+echo ""
+echo "--- chezmoi source files missing from live filesystem ---"
+MISSING=()
+while IFS= read -r src_file; do
+    case "$src_file" in
+        scripts/*|onapply_*|onchange_*|create_*|once_*) continue ;;
+    esac
+    target="$src_file"
+    if [[ "$target" == dot_config/* ]]; then
+        target=".config/${target#dot_config/}"
+    elif [[ "$target" == dot_* ]]; then
+        target=".${target#dot_}"
+    elif [[ "$target" == private_dot_* ]]; then
+        target=".${target#private_dot_}"
+    elif [[ "$target" == private_* ]]; then
+        target=".${target#private_}"
+    elif [[ "$target" == executable_* ]]; then
+        target="${target#executable_}"
+    elif [[ "$target" == readonly_* ]]; then
+        target="${target#readonly_}"
+    elif [[ "$target" == symlink_* ]]; then
+        target="${target#symlink_}"
+    fi
+    target="$HOME/$target"
+    if [[ ! -e "$target" ]]; then
+        MISSING+=("$src_file -> $target (missing)")
+    fi
+done < <(git ls-files 2>/dev/null | head -200)
+
+if [[ ${#MISSING[@]} -gt 0 ]]; then
+    for m in "${MISSING[@]}"; do
+        echo "$m"
+    done
+    NEEDS_ACTION=1
+else
+    echo "(clean)"
+fi
+
+# Summary
+echo ""
+if [[ $NEEDS_ACTION -eq 1 ]]; then
+    echo "⚠️ Changes detected — review above before committing/pushing."
+else
+    echo "✓ All clean."
+fi

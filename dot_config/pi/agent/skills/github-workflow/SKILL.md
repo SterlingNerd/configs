@@ -1,7 +1,6 @@
 ---
 name: github-workflow
-description: Guide for GitHub and git workflows using the gh CLI. Use for creating, viewing, editing, closing, reopening, and commenting on issues; creating and managing pull requests; linking issues and PRs (Closes/Fixes/Refs #N); acceptance criteria; CI status checks and re-runs; and git worktrees and branches. Trigger phrases: gh issue, gh pr, close/reopen issue, comment on issue, create PR, worktree, branch management, cross-reference issues, repository workflow.
-  For the actual code changes in a worktree or PR, also invoke the writing-code skill; do not duplicate coding standards here.
+description: Guide for GitHub and git workflows using the gh CLI. Use for creating, viewing, editing, closing, reopening, and commenting on issues; creating and managing pull requests; linking issues and PRs (Closes/Fixes/Refs #N); acceptance criteria; CI status checks and re-runs; and git worktrees and branches. Trigger phrases: gh issue, gh pr, close/reopen issue, comment on issue, create PR, worktree, branch management, cross-reference issues, repository workflow. For the actual code changes in a worktree or PR, also invoke the writing-code skill; do not duplicate coding standards here.
 ---
 
 # GitHub Workflow

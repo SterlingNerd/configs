@@ -1,6 +1,15 @@
 agents.md
-dot_config/pi/agent/private_models-store.json
 paru-packages.txt
 README.md
 dot_config/kglobalshortcutsrc
 dot_config/nvim/lazy-lock.json
+
+# Pi: managed install, generated launcher, runtime state, caches, secrets
+.config/pi/agent/install/**
+.config/pi/agent/bin/**
+.config/pi/agent/pi-subagents/**
+.config/pi/agent/sessions/**
+.config/pi/agent/auth.json
+.config/pi/agent/models-store.json
+**/__pycache__/**
+**/.pytest_cache/**

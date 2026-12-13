@@ -1,5 +1,5 @@
 {
-  "lastChangelogVersion": "1.7.0",
+  "lastChangelogVersion": "1.10.0",
   "theme": "dark",
   "defaultProvider": "strata",
   "defaultThinkingLevel": "high",
@@ -18,7 +18,8 @@
     "npm:pi-smart-web-search",
     "npm:pi-smart-fetch",
     "npm:pi-strata",
-    "npm:pi-image-view"
+    "npm:pi-image-view",
+    "npm:pi-subagents"
   ],
   "hideThinkingBlock": false,
   "llamaSettings": {
@@ -38,9 +39,11 @@
   "extensionChangelogVersions": {
     "{\"source\":\"npm:pi-image-tools\",\"scope\":\"user\"}": "1.4.0",
     "{\"source\":\"npm:pi-jev\",\"scope\":\"user\"}": "0.8.0",
-    "{\"source\":\"npm:pi-image-view\",\"scope\":\"user\"}": "0.5.0"
+    "{\"source\":\"npm:pi-image-view\",\"scope\":\"user\"}": "0.5.0",
+    "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.90.0"
   },
   "enabledModels": [
-    "strata/swift-iq3_xxs"
+    "openrouter/nvidia/nemotron-3.5-super-vl:free",
+    "strata/*"
   ]
 }
